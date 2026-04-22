@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة أذون الخزانة المصرية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0f766e', // Teal 700
+                        secondary: '#1e293b', // Slate 800
+                        accent: '#f59e0b', // Amber 500
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased font-sans min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-5xl mx-auto space-y-8">
+        
+        <!-- Header -->
+        <div class="text-center space-y-2">
+            <h1 class="text-3xl md:text-4xl font-bold text-primary flex items-center justify-center gap-3">
+                <i class="fa-solid fa-calculator"></i>
+                حاسبة أذون الخزانة وإعادة الاستثمار
+            </h1>
+            <p class="text-slate-500">احسب العائد الصافي لأذون الخزانة وأعد استثمار الفائدة المقدمة في شهادات</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Inputs Section (Left/Top) -->
+            <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-6">
+                <h2 class="text-xl font-bold text-secondary border-b pb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-primary"></i> مدخلات الحساب
+                </h2>
+                
+                <!-- Amount Input -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-slate-700" for="amount">
+                        المبلغ المستثمر في أذون الخزانة
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 text-sm">ج.م</span>
+                        <input type="number" id="amount" value="100000" min="25000" step="25000" 
+                            class="block w-full pr-10 pl-3 py-3 border border-slate-300 rounded-xl focus:ring-primary focus:border-primary transition-colors text-lg font-bold">
+                    </div>
+                    <p class="text-xs text-slate-500">يجب أن يكون 25,000 ومضاعفاتها</p>
+                </div>
+
+                <!-- Duration Input -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-slate-700" for="duration">
+                        المدة (بالأيام)
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500"><i class="fa-regular fa-calendar"></i></span>
+                        <select id="duration" 
+                            class="block w-full pr-10 pl-3 py-3 border border-slate-300 rounded-xl focus:ring-primary focus:border-primary transition-colors text-lg font-bold appearance-none bg-white">
+                            <option value="91">3 أشهر - 91 يوم (الأحد)</option>
+                            <option value="182">6 أشهر - 182 يوم (الخميس)</option>
+                            <option value="273">9 أشهر - 273 يوم (الأحد)</option>
+                            <option value="364" selected>سنة - 364 يوم (الخميس)</option>
+                        </select>
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-500">
+                            <i class="fa-solid fa-chevron-down text-sm"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Rates -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-slate-700" for="tRate">
+                            متوسط سعر العائد
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="tRate" value="23.3" step="0.01" 
+                                class="block w-full pr-3 pl-8 py-3 border border-slate-300 rounded-xl focus:ring-primary focus:border-primary transition-colors text-lg font-bold text-left" dir="ltr">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 font-bold">%</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-slate-700" for="cRate">
+                            عائد الشهادة (استثمار)
+                        </label>
+                        <div class="relative">
+                            <input type="number" id="cRate" value="17.25" step="0.01" 
+                                class="block w-full pr-3 pl-8 py-3 border border-slate-300 rounded-xl focus:ring-primary focus:border-primary transition-colors text-lg font-bold text-left" dir="ltr">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 font-bold">%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section (Right/Bottom) -->
+            <div class="lg:col-span-7 space-y-6">
+                
+                <!-- T-Bill Results Card -->
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-primary"></div>
+                    <h2 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-vault text-primary"></i> نتائج أذون الخزانة
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Advance Interest -->
+                        <div class="bg-teal-50 rounded-xl p-4 border border-teal-100">
+                            <p class="text-sm text-teal-800 font-semibold mb-1">المبلغ بالحساب (الفائدة مقدماً)</p>
+                            <p class="text-2xl font-bold text-teal-600" id="resAdvance">0.00 <span class="text-sm font-normal">ج.م</span></p>
+                            <p class="text-xs text-teal-600 mt-1 opacity-80">يضاف للحساب يوم الثلاثاء التالي للشراء</p>
+                        </div>
+
+                        <!-- Returned at End -->
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                            <p class="text-sm text-slate-600 font-semibold mb-1">المبلغ المرتجع في آخر المدة</p>
+                            <p class="text-2xl font-bold text-slate-800" id="resReturned">0.00 <span class="text-sm font-normal">ج.م</span></p>
+                            <p class="text-xs text-slate-500 mt-1">بعد خصم الضريبة 20% (<span id="resTax">0.00</span> ج.م)</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-2 gap-4 text-center">
+                        <div>
+                            <p class="text-sm text-slate-500 mb-1">صافي قيمة العائد الفعلي</p>
+                            <p class="text-xl font-bold text-slate-800" id="resNetEgp">0.00 ج.م</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-slate-500 mb-1">نسبة صافي العائد الفعلي</p>
+                            <p class="text-xl font-bold text-primary" id="resNetPct">0.00%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Re-investment Results Card -->
+                <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-accent"></div>
+                    <h2 class="text-xl font-bold text-secondary mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-accent"></i> نتائج إعادة استثمار الفائدة (في الشهادة)
+                    </h2>
+                    
+                    <div class="bg-amber-50 rounded-xl p-4 border border-amber-100 mb-6 flex justify-between items-center">
+                        <div>
+                            <p class="text-sm text-amber-800 font-semibold">العائد السنوي من الشهادة</p>
+                            <p class="text-xs text-amber-600 mt-1 opacity-80">عائد الفائدة المقدمة بعد استثمارها</p>
+                        </div>
+                        <p class="text-2xl font-bold text-amber-600" id="resCertYield">0.00 <span class="text-sm font-normal">ج.م</span></p>
+                    </div>
+
+                    <!-- Final Totals -->
+                    <div class="bg-slate-800 text-white rounded-xl p-6 shadow-inner">
+                        <div class="text-center mb-4">
+                            <p class="text-sm text-slate-400 mb-2">إجمالي صافي العائد (أذون الخزانة + الشهادة)</p>
+                            <p class="text-4xl font-bold text-white" id="resTotalEgp">0.00 <span class="text-xl font-normal text-slate-400">ج.م</span></p>
+                        </div>
+                        <div class="border-t border-slate-700 pt-4 text-center">
+                            <p class="text-sm text-slate-400 mb-1">نسبة صافي العائد النهائي</p>
+                            <p class="text-2xl font-bold text-accent bg-slate-900 inline-block px-4 py-1 rounded-lg" id="resTotalPct">0.00%</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Formatter for currency
+        const currencyFormatter = new Intl.NumberFormat('en-EG', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+        
+        // Formatter for percentage
+        const percentFormatter = new Intl.NumberFormat('en-EG', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 4
+        });
+
+        function calculate() {
+            // Get values
+            const amount = parseFloat(document.getElementById('amount').value) || 0;
+            const duration = parseFloat(document.getElementById('duration').value) || 0;
+            const tRate = (parseFloat(document.getElementById('tRate').value) || 0) / 100;
+            const cRate = (parseFloat(document.getElementById('cRate').value) || 0) / 100;
+
+            // Equations mapped from Excel
+            // 1. Advance Interest = Amount - (Amount / (1 + (Rate * Duration / 365)))
+            const advanceInterest = amount - (amount / (1 + (tRate * (duration / 365))));
+            
+            // 2. Tax (20% on interest)
+            const tax = advanceInterest * 0.20;
+            
+            // 3. Returned Amount = Amount - Tax
+            const returnedAmount = amount - tax;
+            
+            // 4. Net Yield EGP = Advance Interest - Tax
+            const netYieldEGP = advanceInterest - tax;
+            
+            // 5. Net Yield %
+            const netYieldPct = (netYieldEGP / amount) * 100;
+
+            // 6. Certificate Yield = Advance Interest * Certificate Rate
+            const certYield = advanceInterest * cRate;
+            
+            // 7. Total Net Yield = Net Yield EGP + Certificate Yield
+            const totalNetYield = netYieldEGP + certYield;
+            
+            // 8. Total Net Yield %
+            const totalNetYieldPct = (totalNetYield / amount) * 100;
+
+            // Update UI
+            document.getElementById('resAdvance').innerHTML = `${currencyFormatter.format(advanceInterest)} <span class="text-sm font-normal">ج.م</span>`;
+            document.getElementById('resTax').innerText = currencyFormatter.format(tax);
+            document.getElementById('resReturned').innerHTML = `${currencyFormatter.format(returnedAmount)} <span class="text-sm font-normal">ج.م</span>`;
+            
+            document.getElementById('resNetEgp').innerText = `${currencyFormatter.format(netYieldEGP)} ج.م`;
+            document.getElementById('resNetPct').innerText = `${percentFormatter.format(netYieldPct)}%`;
+
+            document.getElementById('resCertYield').innerHTML = `${currencyFormatter.format(certYield)} <span class="text-sm font-normal">ج.م</span>`;
+            
+            document.getElementById('resTotalEgp').innerHTML = `${currencyFormatter.format(totalNetYield)} <span class="text-xl font-normal text-slate-400">ج.م</span>`;
+            document.getElementById('resTotalPct').innerText = `${percentFormatter.format(totalNetYieldPct)}%`;
+        }
+
+        // Add event listeners to all inputs
+        document.querySelectorAll('input, select').forEach(element => {
+            element.addEventListener('input', calculate);
+        });
+
+        // Initial calculation on page load
+        calculate();
+    </script>
+</body>
+</html>
